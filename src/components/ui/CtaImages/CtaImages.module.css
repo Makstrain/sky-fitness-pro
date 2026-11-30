@@ -1,0 +1,119 @@
+/* Обертка для ВЕКТОРА (обрезаем на десктопе) */
+.vectorWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 30px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.vector {
+    position: absolute;
+    width: 670px;
+    height: 390px;
+    top: 120px;
+    left: 500px;
+    transform: rotate(-2.38deg) scale(1.1);
+    transform-origin: center center;
+    object-fit: contain;
+}
+
+/* Обертка для БЕГУНА (НЕ обрезаем) */
+.runnerWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.runner {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -100px;
+    left: 600px;
+    transform: rotate(-2.99deg);
+    object-fit: contain;
+}
+
+.vectorSmall {
+    position: absolute;
+    width: 50px;
+    height: 42.5px;
+    top: 32px;
+    left: 762px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .vectorWrapper {
+        overflow: visible;
+        z-index: 1;
+    }
+
+    .runnerWrapper {
+        z-index: 2;
+        /* Бегун поверх вектора */
+    }
+
+    .runner {
+        width: 300px;
+        height: 300px;
+        top: -230px;
+        left: 103px;
+        transform: rotate(-2.99deg) scale(1.3);
+    }
+
+    /* Стили для мобильного вектора */
+    .vector {
+        width: 431px;
+        height: 251px;
+        top: -120px;
+        /* <--- Подбери, чтобы вектор встал как на макете */
+        left: 10px;
+        /* <--- Подбери, чтобы вектор встал как на макете */
+        transform: rotate(12.38deg);
+        /* Угол из Figma */
+        transform-origin: center center;
+        object-fit: contain;
+        transform: scale(1.2);
+    }
+
+    .vectorSmall {
+        width: 30px;
+        height: 25px;
+        top: -180px;
+        left: 160px;
+        transform: scale(1.2);
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .runner {
+        width: 500px;
+        height: 500px;
+        top: -80px;
+        left: 400px;
+    }
+
+    .vector {
+        width: 550px;
+        height: 320px;
+        top: 100px;
+        left: 300px;
+    }
+
+    .vectorSmall {
+        width: 40px;
+        height: 34px;
+        top: 20px;
+        left: 600px;
+    }
+}

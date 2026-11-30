@@ -9,13 +9,16 @@ interface RequestOptions extends RequestInit {
 }
 
 function buildUrl(path: string, params?: RequestOptions["params"]): string {
-  const url = new URL(path, BASE_URL || window.location.origin);
+  const base = BASE_URL.replace(/\/$/, "");
+  const cleanPath = path.replace(/^\//, "");
+  const url = new URL(`${base}/${cleanPath}`);
+
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       url.searchParams.append(key, String(value));
     });
   }
-  return BASE_URL ? url.toString() : `${path}${url.search}`;
+  return url.toString();
 }
 
 export async function request<T>(
@@ -29,7 +32,8 @@ export async function request<T>(
   const response = await fetch(buildUrl(path, params), {
     ...rest,
     headers: {
-      "Content-Type": "application/json",
+      // НЕ ставим Content-Type: application/json по умолчанию —
+      // бэкенд ждёт text/plain. Браузер сам выставит text/plain для строкового body.
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
@@ -61,6 +65,7 @@ export const api = {
     request<T>(path, {
       ...options,
       method: "POST",
+      // body отправляем как JSON-строку, но Content-Type будет text/plain
       body: body ? JSON.stringify(body) : undefined,
     }),
   put: <T>(path: string, body?: unknown, options?: RequestOptions) =>

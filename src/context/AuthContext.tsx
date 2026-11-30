@@ -1,5 +1,3 @@
-// src/context/AuthContext.tsx
-
 import {
   createContext,
   useCallback,
@@ -10,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { api } from '../api/client';
+import { getMe } from '../api/users';
 import type {
   AuthResponse,
   LoginPayload,
@@ -24,6 +23,7 @@ interface AuthContextValue {
   login: (payload: LoginPayload) => Promise<void>;
   register: (payload: RegisterPayload) => Promise<void>;
   logout: () => void;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -55,32 +55,70 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [user]);
 
-  const login = useCallback(async (payload: LoginPayload) => {
-    setIsLoading(true);
-    try {
-      const data = await api.post<AuthResponse>('/auth/login', payload);
-      localStorage.setItem(TOKEN_KEY, data.token);
-      setUser(data.user);
-    } finally {
-      setIsLoading(false);
-    }
+  // Загрузка профиля с сервера (email + selectedCourses)
+  const loadProfile = useCallback(async (email: string) => {
+    const me = await getMe();
+    setUser({
+      id: '',
+      login: me.email || email,
+      email: me.email || email,
+      selectedCourses: me.selectedCourses ?? [],
+    });
   }, []);
 
-  const register = useCallback(async (payload: RegisterPayload) => {
-    setIsLoading(true);
-    try {
-      const data = await api.post<AuthResponse>('/auth/register', payload);
-      localStorage.setItem(TOKEN_KEY, data.token);
-      setUser(data.user);
-    } finally {
-      setIsLoading(false);
-    }
+  // При старте: если есть токен — подтянуть профиль
+  useEffect(() => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return;
+    loadProfile(user?.email ?? '').catch(() => {
+      // если токен протух — разлогиним
+      localStorage.removeItem(TOKEN_KEY);
+      setUser(null);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const login = useCallback(
+    async (payload: LoginPayload) => {
+      setIsLoading(true);
+      try {
+        const data = await api.post<AuthResponse>('/auth/login', payload);
+        localStorage.setItem(TOKEN_KEY, data.token);
+        await loadProfile(payload.email);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [loadProfile],
+  );
+
+  const register = useCallback(
+    async (payload: RegisterPayload) => {
+      setIsLoading(true);
+      try {
+        await api.post<{ message: string }>('/auth/register', payload);
+        const loginData = await api.post<AuthResponse>('/auth/login', {
+          email: payload.email,
+          password: payload.password,
+        });
+        localStorage.setItem(TOKEN_KEY, loginData.token);
+        await loadProfile(payload.email);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [loadProfile],
+  );
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setUser(null);
   }, []);
+
+  const refreshUser = useCallback(async () => {
+    if (!user) return;
+    await loadProfile(user.email ?? '');
+  }, [user, loadProfile]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -90,8 +128,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       login,
       register,
       logout,
+      refreshUser,
     }),
-    [user, isLoading, login, register, logout],
+    [user, isLoading, login, register, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

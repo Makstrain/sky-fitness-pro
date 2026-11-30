@@ -1,0 +1,290 @@
+/* src/pages/CourseDetail/CourseDetail.module.css */
+
+.page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 140px;
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.skillCard {
+    width: 1160px;
+    height: 310px;
+    border-radius: 30px;
+    margin-top: 60px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    /* Обрезаем всё, что вылезает за карточку */
+}
+
+.skillCardTitle {
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 60px;
+    line-height: 110%;
+    color: #FFFFFF;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+    /* Заголовок поверх картинки */
+}
+
+/* Обертка для картинки (десктоп) */
+.skillCardImageWrapper {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 583px;
+    /* Ширина правой части */
+    height: 100%;
+    /* Высота карточки (310px) */
+    display: flex;
+    align-items: center;
+    /* Центрируем по вертикали */
+    justify-content: center;
+    /* Центрируем по горизонтали */
+    overflow: hidden;
+    /* Обрезаем лишнее */
+}
+
+/* Сама картинка (десктоп) */
+.skillCardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 83%;
+    /* Твой рабочий сдвиг */
+    transform: scale(1.75);
+    /* Твой рабочий масштаб */
+    transform-origin: center center;
+    max-width: none;
+    /* Сбрасываем глобальный max-width */
+}
+
+/* =========================================
+   НОВЫЙ КОНТЕЙНЕР ДЛЯ CTA-БЛОКА
+   ========================================= */
+.ctaWrapper {
+    position: relative;
+    width: 1160px;
+    height: 486px;
+    margin-top: 102px;
+    /* Отступ от Directions */
+    margin-bottom: 50px;
+}
+
+/* =========================================
+   МОДИФИКАТОРЫ ДЛЯ КАРТИНОК НА СТРАНИЦЕ КУРСА
+   ========================================= */
+
+/* =========================================
+   МОДИФИКАТОРЫ ДЛЯ КАРТИНОК НА СТРАНИЦЕ КУРСА
+   ========================================= */
+
+/* Йога — переносим рабочие стили */
+.skillImageYoga {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 83%;
+    transform: scale(1.75);
+    transform-origin: center center;
+    max-width: none;
+    position: absolute;
+}
+
+/* Стретчинг — заглушка, подгонишь позже */
+.skillImageStretching {
+    width: 360px;
+    height: 540px;
+    top: 0.5%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    transform: scale(1.0);
+    transform-origin: center center;
+    max-width: none;
+    position: absolute;
+}
+
+/* Фитнес — заглушка */
+.skillImageFitness {
+    width: 1150px;
+    height: 767px;
+    top: -32px;
+    left: -242px;
+    transform: scale(1.0);
+    transform-origin: center center;
+    max-width: none;
+    position: absolute;
+}
+
+/* Степ-аэробика — заглушка */
+.skillImageStep {
+    width: 721px;
+    height: 1081px;
+    top: -715px;
+    left: -189px;
+    transform: scale(1.0);
+    transform-origin: center center;
+    max-width: none;
+    position: absolute;
+}
+
+/* Бодифлекс — заглушка */
+.skillImageBodyflex {
+    width: 771px;
+    height: 514px;
+    top: -168px;
+    left: -100px;
+    transform: scale(1.0);
+    transform-origin: center center;
+    max-width: none;
+    position: absolute;
+}
+
+.status {
+    margin-top: 60px;
+    font-family: var(--font-main);
+    font-size: 18px;
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    .page {
+        padding: 0 16px;
+        overflow: hidden;
+    }
+
+    .skillCard {
+        width: 343px;
+        height: 389px;
+        margin-top: 30px;
+        padding: 0;
+        border-radius: 30px;
+        overflow: hidden;
+    }
+
+    .skillCardTitle {
+        display: none;
+    }
+
+    .skillCardImageWrapper {
+        width: 100%;
+        height: 100%;
+        border-radius: 30px;
+        overflow: hidden;
+    }
+
+    /* ==========================================
+       🎛️ ПУЛЬТ УПРАВЛЕНИЯ ДЛЯ МОБИЛКИ 🎛️
+       ========================================== */
+    /* Базовый стиль для картинки (сброс десктопных настроек) */
+    .skillCardImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        max-width: none;
+        position: absolute;
+    }
+
+    /* ==========================================
+       🎛️ ПУЛЬТ УПРАВЛЕНИЯ ДЛЯ МОБИЛКИ (ПО КУРСАМ) 🎛️
+       ========================================== */
+
+    /* Йога */
+    .skillImageYoga {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 83%;
+        transform: scale(1.5) translate(-8px, 12px);
+        transform-origin: center center;
+    }
+
+    /* Стретчинг */
+    .skillImageStretching {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        transform: scale(1.2) translate(-108px, 12px);
+        transform-origin: center center;
+    }
+
+    /* Фитнес */
+    .skillImageFitness {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        transform: scale(2.1) translate(118px, 122px);
+        transform-origin: center center;
+    }
+
+    /* Степ-аэробика */
+    .skillImageStep {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        transform: scale(2.1) translate(40px, 240px);
+        transform-origin: center center;
+    }
+
+    /* Бодифлекс */
+    .skillImageBodyflex {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        transform: scale(1.3) translate(68px, 100px);
+        transform-origin: center center;
+    }
+
+    /* Адаптив для ctaWrapper */
+    .ctaWrapper {
+        width: 343px;
+        height: 412px;
+        margin-top: 156px;
+        margin-bottom: 30px;
+    }
+}
+
+/* =========================================
+   ПЛАНШЕТ (769px - 1024px)
+   ========================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .page {
+        padding: 0 40px;
+    }
+
+    .skillCard {
+        width: 100%;
+        height: 310px;
+        margin-top: 40px;
+        padding: 30px;
+    }
+
+    .skillCardTitle {
+        font-size: 48px;
+        /* <--- Уменьшаем заголовок "Йога" */
+    }
+
+    .skillCardImageWrapper {
+        width: 50%;
+    }
+
+    .ctaWrapper {
+        width: 100%;
+        height: 486px;
+        margin-top: 80px;
+        margin-bottom: 40px;
+    }
+}

@@ -1,11 +1,37 @@
 /* src/assets/styles/global.css */
 
+@font-face {
+  font-family: 'StratosSkyeng';
+  src: url('../fonts/StratosSkyeng.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --color-bg: #ffffff;
-  --color-text: #000000;
-  --color-accent: #bcec30;
-  --color-gray: #f5f5f5;
+  /* Твои существующие переменные... */
   --font-main: 'Roboto', system-ui, -apple-system, sans-serif;
+  /* Добавляем переменную для акцентного шрифта */
+  --font-accent: 'StratosSkyeng', var(--font-main);
+}
+
+:root {
+  --color-bg: #fafafa;
+  /* Фон страницы */
+  --color-text: #202020;
+  /* Основной цвет текста */
+  --color-text-secondary: rgba(32, 32, 32, 0.5);
+  /* Для надписи "Онлайн тренировки" */
+  --color-accent: #bcec30;
+  /* Акцентный зеленый */
+  --color-white: #ffffff;
+  --color-chip-bg: #f5f5f5;
+  /* Фон для чипсов (подбери, если есть точный, но обычно они светло-серые) */
+
+  --font-main: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0px 4px 67px -12px rgba(0, 0, 0, 0.13);
+  /* Из твоего box-shadow */
 }
 
 *,
@@ -26,7 +52,8 @@ body {
   font-family: var(--font-main);
   background-color: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.4;
+  line-height: 1.1;
+  /* 110% */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,6 +62,7 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
 }
 
 a {

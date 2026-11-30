@@ -1,18 +1,242 @@
 /* src/pages/Courses/Courses.module.css */
 
-.container {
-  max-width: 1200px;
+.page {
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 40px 16px;
+  padding: 0 140px;
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.title {
+/* Секция с заголовком и облачком */
+.hero {
+  margin-top: 80px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.heroText {
+  flex: none;
+}
+
+.heroText h1 {
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 100%;
+  color: var(--color-text);
+  max-width: 871px;
+}
+
+/* Облачко */
+.speechBubble {
+  position: relative;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  width: 288px;
+  height: 102px;
+  padding: 16px 20px;
+  border-radius: 20px;
   font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  flex-shrink: 0;
+  line-height: 1.1;
 }
 
-.subtitle {
-  font-size: 16px;
-  color: #666;
+.tailImg {
+  position: absolute;
+  bottom: -18px;
+  left: 118px;
+  width: 30px;
+  height: 35px;
+  pointer-events: none;
+}
+
+.cardWrapper {
+  cursor: pointer;
+  display: block;
+}
+
+
+/* Сетка карточек */
+.cardsGrid {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(3, 360px);
+  gap: 30px;
+  row-gap: 40px;
+}
+
+/* Кнопка "Наверх" */
+.upButtonWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+  padding-bottom: 50px;
+}
+
+/* === Модификаторы картинок === */
+
+.imageYoga {
+  width: 834px;
+  height: 557px;
+  top: -119px;
+  left: -242px;
+}
+
+.imageStretching {
+  width: 360px;
+  height: 540px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.imageFitness {
+  width: 1150px;
+  height: 767px;
+  top: -32px;
+  left: -392px;
+}
+
+.imageStep {
+  width: 721px;
+  height: 1081px;
+  top: -715px;
+  left: -279px;
+}
+
+.imageBodyflex {
+  width: 771px;
+  height: 514px;
+  top: -168px;
+  left: -229px;
+}
+
+.mobileBr {
+  display: none;
+  /* Скрываем переносы на десктопе */
+}
+
+/* =========================================
+   МОДИФИКАТОРЫ ДЛЯ КАРТИНОК НА СТРАНИЦЕ КУРСА
+   ========================================= */
+
+/* Йога */
+.skillImageYoga {
+  width: 1023px;
+  height: 683px;
+  top: -231px;
+  left: 368px;
+  max-width: none;
+  position: absolute;
+}
+
+/* Стретчинг */
+.skillImageStretching {
+  width: 360px;
+  height: 540px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  position: absolute;
+}
+
+/* Фитнес */
+.skillImageFitness {
+  width: 1150px;
+  height: 767px;
+  top: -32px;
+  left: -392px;
+  max-width: none;
+  position: absolute;
+}
+
+/* Степ-аэробика */
+.skillImageStep {
+  width: 721px;
+  height: 1081px;
+  top: -715px;
+  left: -279px;
+  max-width: none;
+  position: absolute;
+}
+
+/* Бодифлекс */
+.skillImageBodyflex {
+  width: 771px;
+  height: 514px;
+  top: -168px;
+  left: -229px;
+  max-width: none;
+  position: absolute;
+}
+
+.status {
+  margin-top: 40px;
+  font-family: var(--font-main);
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+
+
+/* =========================================
+   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .page {
+    padding: 0 16px;
+    /* Отступы по краям 16px */
+  }
+
+  .hero {
+    margin-top: 40px;
+    /* Отступ от шапки */
+    flex-direction: column;
+    /* Элементы друг под другом */
+    gap: 20px;
+  }
+
+  .heroText h1 {
+    font-size: 32px;
+    /* Размер шрифта из макета */
+    line-height: 110%;
+    max-width: 327px;
+    /* Ширина из макета */
+  }
+
+  /* Скрываем облачко на мобильных (по заданию его нет) */
+  .speechBubble {
+    display: none;
+  }
+
+  .cardsGrid {
+    margin-top: 34px;
+    /* Отступ от заголовка до карточек */
+    grid-template-columns: 1fr;
+    /* Одна колонка */
+    gap: 24px;
+    /* Отступ между карточками */
+    justify-items: center;
+    /* Центрируем карточки */
+  }
+
+  .upButtonWrapper {
+    margin-top: 24px;
+    padding-bottom: 30px;
+  }
+
+  .mobileBr {
+    display: inline;
+    /* Показываем переносы на мобилке */
+  }
 }

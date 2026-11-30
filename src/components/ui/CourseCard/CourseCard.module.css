@@ -1,0 +1,102 @@
+/* src/components/ui/CourseCard/CourseCard.module.css */
+
+.card {
+  width: 360px; /* Фиксированная ширина */
+  border-radius: 30px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+  padding-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 325px;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #e0e0e0;
+}
+
+.image {
+  position: absolute;
+  width: 834px;
+  height: 557px;
+  left: -242px;
+  top: -119px;
+  max-width: none; /* Важно! Сбрасываем глобальный max-width */
+}
+
+.addButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  background: transparent; /* Убираем белый фон, он уже в картинке */
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 10;
+}
+
+.addButton:hover {
+  transform: scale(1.1);
+}
+
+.addIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.content {
+  padding: 0 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: var(--color-text);
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Отступ между строками чипсов */
+}
+
+.chipRow {
+  display: flex;
+  gap: 6px; /* Отступ между чипсами в одной строке (по макету gap: 6px) */
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* Центрируем контент */
+  gap: 6px; /* Отступ между иконкой и текстом */
+  height: 38px; /* Фиксированная высота из макета */
+  padding: 10px; /* Внутренний отступ из макета */
+  background-color: #f7f7f7;
+  border-radius: 50px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--color-text);
+  box-sizing: border-box;
+  white-space: nowrap; /* Текст не будет переноситься на новую строку */
+}
+
+.chipIcon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0; /* Иконка не сжимается */
+}

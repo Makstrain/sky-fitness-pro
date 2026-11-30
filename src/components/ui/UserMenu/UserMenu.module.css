@@ -1,0 +1,113 @@
+.menu {
+    position: absolute;
+    top: calc(100% + 24px);
+    right: 0;
+    width: 266px;
+    min-height: 258px;
+    padding: 30px;
+    border-radius: 30px;
+    background-color: var(--color-white);
+    box-shadow: 0px 4px 67px -12px #00000021;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    z-index: 10;
+}
+
+.userInfo {
+    width: 206px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.login {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.email {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    color: #999999;
+    word-break: break-all;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menuButton {
+    width: 206px;
+    height: 52px;
+    border-radius: 46px;
+    padding: 16px 26px;
+    gap: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.menuButton:hover {
+    opacity: 0.8;
+}
+
+.profileButton {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    border: 1px solid transparent;
+}
+
+.logoutButton {
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border: 1px solid #202020;
+}
+
+/* Планшет */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .menu {
+        width: 240px;
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .userInfo,
+    .menuButton {
+        width: 100%;
+    }
+}
+
+/* Мобилка */
+@media (max-width: 768px) {
+    .menu {
+        width: 240px;
+        min-height: auto;
+        padding: 20px;
+        gap: 20px;
+        right: -16px;
+        /* компенсация padding страницы */
+    }
+
+    .userInfo {
+        width: 100%;
+    }
+
+    .menuButton {
+        width: 100%;
+    }
+}

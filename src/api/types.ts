@@ -1,36 +1,51 @@
 // src/api/types.ts
 
-export interface Course {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  // добавь остальные поля, когда увидим API
+export interface DailyDuration {
+  from: number;
+  to: number;
 }
 
-export interface User {
-  id: number;
-  login: string;
-  email?: string;
+export interface Course {
+  _id: string;
+  nameRU: string;
+  nameEN: string;
+  description: string;
+  directions: string[];
+  fitting: string[];
+  dailyDurationInMinutes: DailyDuration;
+  durationInDays: number;
+  difficulty: string;
+  workouts: string[];
+  order: number;
+  __v?: number;
 }
+
 
 export interface AuthResponse {
   token: string;
-  user: User;
 }
 
 export interface LoginPayload {
-  login: string;
+  email: string;
   password: string;
 }
 
 export interface RegisterPayload {
-  login: string;
+  email: string;
   password: string;
-  email?: string;
 }
 
 export interface ApiError {
   message: string;
   status?: number;
+}
+export interface User {
+  id: number | string;
+  login: string; // email
+  email?: string;
+  selectedCourses?: string[]; // <-- ЭТА СТРОКА ДОЛЖНА БЫТЬ
+}
+export interface UserProfile {
+  email: string;
+  selectedCourses: string[];
 }

@@ -1,0 +1,130 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 426px;
+    padding: 40px;
+    border-radius: 30px;
+    background-color: var(--color-white);
+    box-shadow: 0px 4px 67px -12px #00000021;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+}
+
+.title {
+    font-family: var(--font-accent);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-height: 276px;
+    /* Ровно под 3 поля */
+    overflow-y: auto;
+    padding-right: 8px;
+    /* Чтобы скролл не наезжал на инпуты */
+}
+
+/* Стилизация нативного скролла (как в модалке тренировок) */
+.fields::-webkit-scrollbar {
+    width: 6px;
+}
+
+.fields::-webkit-scrollbar-track {
+    background: #f7f7f7;
+    border-radius: 10px;
+}
+
+.fields::-webkit-scrollbar-thumb {
+    background: #202020;
+    border-radius: 10px;
+}
+
+.fields::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.fieldWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.label {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.input {
+    width: 100%;
+    height: 52px;
+    padding: 16px 18px;
+    border: 1px solid #d0cece;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--color-text);
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input::placeholder {
+    color: #d0cece;
+}
+
+.input:focus {
+    border-color: var(--color-accent);
+}
+
+.saveButton {
+    width: 100%;
+    height: 52px;
+    border-radius: 46px;
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 400;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 26px;
+    flex-shrink: 0;
+}
+
+.saveButton:hover {
+    opacity: 0.8;
+}

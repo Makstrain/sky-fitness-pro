@@ -1,0 +1,252 @@
+.page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 140px;
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Блок профиля ===== */
+.profileSection {
+    width: 1160px;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.title {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+/* ===== Карточка ===== */
+.card {
+    width: 1160px;
+    min-height: 257px;
+    padding: 30px;
+    border-radius: 30px;
+    background-color: var(--color-white);
+    box-shadow: 0px 4px 67px -12px #00000021;
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+.avatar {
+    width: 197px;
+    height: 197px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    /* было: width: 300px */
+    min-width: 0;
+    /* важно для flex: чтобы текст мог сжиматься/переноситься */
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.name {
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--color-text);
+    white-space: nowrap;
+    /* email в одну строку */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* если совсем длинный — «…», но с flex:1 места хватит */
+}
+
+.logoutButton {
+    width: 192px;
+    height: 52px;
+    padding: 16px 26px;
+    border: 1px solid #000000;
+    border-radius: 46px;
+    background-color: var(--color-white);
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--color-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.logoutButton:hover {
+    opacity: 0.8;
+}
+
+/* ===== Мои курсы ===== */
+.coursesSection {
+    width: 1160px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.sectionTitle {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.coursesGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.status {
+    margin-top: 20px;
+    font-family: var(--font-main);
+    font-size: 18px;
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   ПЛАНШЕТ (769–1024)
+   ========================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .page {
+        padding: 0 40px;
+    }
+
+    /* --- Профиль --- */
+    .profileSection {
+        width: 100%;
+        margin-top: 40px;
+        gap: 30px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    .info {
+        width: auto;
+        flex: 1;
+        gap: 30px;
+    }
+
+    .name {
+        font-size: 28px;
+    }
+
+    .logoutButton {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* --- Мои курсы --- */
+    .coursesSection {
+        width: 100%;
+        margin-top: 40px;
+        gap: 30px;
+    }
+
+    .sectionTitle {
+        font-size: 32px;
+    }
+
+    .coursesGrid {
+        justify-content: center;
+        gap: 24px;
+    }
+}
+
+/* =========================================
+   МОБИЛКА (≤768)
+   ========================================= */
+@media (max-width: 768px) {
+    .page {
+        padding: 0 16px;
+    }
+
+    /* --- Профиль --- */
+    .profileSection {
+        width: 100%;
+        margin-top: 30px;
+        gap: 24px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    .card {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    .info {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .name {
+        font-size: 24px;
+    }
+
+    .logoutButton {
+        width: 100%;
+        max-width: none;
+        /* было 192px — теперь на всю ширину */
+    }
+
+    /* --- Мои курсы --- */
+    .coursesSection {
+        width: 100%;
+        margin-top: 40px;
+        gap: 24px;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+    }
+
+    .coursesGrid {
+        justify-content: center;
+        gap: 20px;
+    }
+}

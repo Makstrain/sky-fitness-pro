@@ -1,0 +1,143 @@
+.section {
+    width: 1160px;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.title {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 110%;
+    color: #000000;
+    margin: 0;
+}
+
+.grid {
+    display: flex;
+    gap: 10px;
+}
+
+/* Базовые стили для всех карточек */
+.card {
+    height: 141px;
+    border-radius: 28px;
+    padding: 20px;
+    background-color: #202020;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+/* Индивидуальная ширина для каждой карточки */
+.card:nth-child(1) {
+    width: 368px;
+}
+
+.card:nth-child(2) {
+    width: 431px;
+}
+
+.card:nth-child(3) {
+    width: 327px;
+}
+
+.number {
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 75px;
+    line-height: 135%;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+.text {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 110%;
+    color: #FFFFFF;
+    margin: 0;
+    flex: 1;
+}
+
+/* =========================================
+   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    .section {
+        width: 343px;
+        margin-top: 40px;
+        gap: 24px;
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+    .grid {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    /* Все карточки на мобилке одинаковые */
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3) {
+        width: 343px;
+        height: 141px;
+        padding: 20px;
+        gap: 25px;
+        /* Отступ между цифрой и текстом */
+    }
+
+    .number {
+        font-size: 75px;
+        font-weight: 500;
+        line-height: 135%;
+    }
+
+    .text {
+        font-size: 18px;
+        font-weight: 400;
+        flex: 1;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .section {
+        width: 100%;
+        margin-top: 40px;
+        gap: 30px;
+    }
+
+    .title {
+        font-size: 32px;
+        /* <--- Уменьшаем заголовок */
+    }
+
+    .grid {
+        gap: 10px;
+    }
+
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3) {
+        width: auto;
+        flex: 1;
+        padding: 16px;
+    }
+
+    .number {
+        font-size: 60px;
+        /* <--- Уменьшаем цифры */
+    }
+
+    .text {
+        font-size: 18px;
+        /* <--- Уменьшаем текст */
+    }
+}

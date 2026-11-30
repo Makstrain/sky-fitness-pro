@@ -1,0 +1,27 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 46px;
+  padding: 16px 26px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 110%;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.primary {
+  background-color: #bcec30;
+  color: #202020;
+}
+
+.secondary {
+  background-color: #ffffff;
+  color: #202020;
+}
