@@ -85,7 +85,9 @@ export function Courses() {
       </section>
 
       <div className={styles.upButtonWrapper}>
-        <Button>Наверх ↑</Button>
+        <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          Наверх ↑
+        </Button>
       </div>
     </div>
   );

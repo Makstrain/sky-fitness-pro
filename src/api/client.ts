@@ -3,6 +3,7 @@
 import type { ApiError } from "./types";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "";
+const TIMEOUT_MS = 15000;
 
 interface RequestOptions extends RequestInit {
   params?: Record<string, string | number | boolean>;
@@ -29,15 +30,41 @@ export async function request<T>(
 
   const token = localStorage.getItem("token");
 
-  const response = await fetch(buildUrl(path, params), {
-    ...rest,
-    headers: {
-      // НЕ ставим Content-Type: application/json по умолчанию —
-      // бэкенд ждёт text/plain. Браузер сам выставит text/plain для строкового body.
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...headers,
-    },
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path, params), {
+      ...rest,
+      signal: controller.signal,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...headers,
+      },
+    });
+  } catch (err: any) {
+    // AbortError — таймаут
+    if (err?.name === "AbortError") {
+      const error: ApiError = { message: "Превышено время ожидания запроса" };
+      throw error;
+    }
+    const error: ApiError = { message: err?.message || "Сетевая ошибка" };
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  // 401 — сессия истекла: чистим токен/пользователя
+  if (response.status === 401) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    const error: ApiError = {
+      message: "Сессия истекла. Войдите заново.",
+      status: 401,
+    };
+    throw error;
+  }
 
   if (!response.ok) {
     let message = `Ошибка ${response.status}`;
@@ -45,7 +72,7 @@ export async function request<T>(
       const data = (await response.json()) as { message?: string };
       if (data.message) message = data.message;
     } catch {
-      // тело не JSON — оставляем стандартное сообщение
+      // тело не JSON
     }
     const error: ApiError = { message, status: response.status };
     throw error;
@@ -65,13 +92,18 @@ export const api = {
     request<T>(path, {
       ...options,
       method: "POST",
-      // body отправляем как JSON-строку, но Content-Type будет text/plain
       body: body ? JSON.stringify(body) : undefined,
     }),
   put: <T>(path: string, body?: unknown, options?: RequestOptions) =>
     request<T>(path, {
       ...options,
       method: "PUT",
+      body: body ? JSON.stringify(body) : undefined,
+    }),
+  patch: <T>(path: string, body?: unknown, options?: RequestOptions) =>
+    request<T>(path, {
+      ...options,
+      method: "PATCH",
       body: body ? JSON.stringify(body) : undefined,
     }),
   delete: <T>(path: string, options?: RequestOptions) =>

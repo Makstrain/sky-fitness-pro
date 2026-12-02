@@ -1,110 +1,182 @@
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useState } from 'react';
 import { Header } from '../../components/layout/Header/Header';
-import { ProgressModal, type ExerciseProgress } from '../../components/ui/ProgressModal/ProgressModal';
-import { courseVisuals } from '../../utils/courseData';
+import { ProgressModal } from '../../components/ui/ProgressModal/ProgressModal';
 import { SuccessModal } from '../../components/ui/SuccessModal/SuccessModal';
+import { api } from '../../api/client';
+import { getWorkout } from '../../api/workouts';
+import {
+    getWorkoutProgress,
+    saveWorkoutProgress,
+} from '../../api/progress';
+import type { Course, Workout as WorkoutApi, WorkoutProgress } from '../../api/types';
 import styles from './Workout.module.css';
 
-// Исходный список упражнений (9 штук, как на макете)
-const initialExercises: ExerciseProgress[] = [
-    { id: 'e1', title: 'Наклоны вперед', value: 0 },
-    { id: 'e2', title: 'Наклоны назад', value: 0 },
-    { id: 'e3', title: 'Поднятие ног, согнутых в коленях', value: 0 },
-    { id: 'e4', title: 'Наклоны вперед', value: 0 },
-    { id: 'e5', title: 'Наклоны назад', value: 0 },
-    { id: 'e6', title: 'Поднятие ног, согнутых в коленях', value: 0 },
-    { id: 'e7', title: 'Наклоны вперед', value: 0 },
-    { id: 'e8', title: 'Наклоны назад', value: 0 },
-    { id: 'e9', title: 'Поднятие ног, согнутых в коленях', value: 0 },
-];
-
 export function Workout() {
-    const { courseId } = useParams<{ courseId: string }>();
-    const [isProgressModalOpen, setIsProgressModalOpen] = useState(false);
+    const { courseId, workoutId } = useParams<{
+        courseId: string;
+        workoutId: string;
+    }>();
+
+    const [course, setCourse] = useState<Course | null>(null);
+    const [workout, setWorkout] = useState<WorkoutApi | null>(null);
+    const [progress, setProgress] = useState<WorkoutProgress | null>(null);
+
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    const [isProgressOpen, setIsProgressOpen] = useState(false);
     const [isSuccessOpen, setIsSuccessOpen] = useState(false);
-    const [exercises, setExercises] = useState<ExerciseProgress[]>(initialExercises);
 
-    const visual = courseVisuals[courseId || '1'] || courseVisuals['1'];
+    const loadProgress = useCallback(async () => {
+        if (!courseId || !workoutId) return;
+        try {
+            const data = await getWorkoutProgress(courseId, workoutId);
+            setProgress(data);
+        } catch {
+            setProgress(null);
+        }
+    }, [courseId, workoutId]);
 
-    const handleOpenProgress = () => setIsProgressModalOpen(true);
-    const handleCloseProgress = () => setIsProgressModalOpen(false);
-    const handleCloseSuccess = () => setIsSuccessOpen(false);
+    useEffect(() => {
+        if (!courseId || !workoutId) return;
+        let cancelled = false;
+        setIsLoading(true);
+        setError(null);
 
-    const handleSaveProgress = (updated: ExerciseProgress[]) => {
-        setExercises((prev) => {
-            const next = [...prev];
-            updated.forEach((u) => {
-                const idx = next.findIndex((e) => e.id === u.id);
-                if (idx !== -1) next[idx] = u;
+        Promise.all([
+            api.get<Course>(`/courses/${courseId}`),
+            getWorkout(workoutId),
+            getWorkoutProgress(courseId, workoutId).catch(() => null),
+        ])
+            .then(([courseData, workoutData, progressData]) => {
+                if (cancelled) return;
+                setCourse(courseData);
+                setWorkout(workoutData);
+                setProgress(progressData);
+            })
+            .catch((err) => {
+                if (cancelled) return;
+                setError(err.message || 'Не удалось загрузить тренировку');
+            })
+            .finally(() => {
+                if (!cancelled) setIsLoading(false);
             });
-            return next;
+
+        return () => {
+            cancelled = true;
+        };
+    }, [courseId, workoutId]);
+
+    if (isLoading) {
+        return (
+            <div className={styles.page}>
+                <Header showTagline={false} />
+                <p className={styles.status}>Загрузка…</p>
+            </div>
+        );
+    }
+
+    if (error || !course || !workout) {
+        return (
+            <div className={styles.page}>
+                <Header showTagline={false} />
+                <p className={styles.status}>
+                    {error || (!course ? 'Курс не найден' : 'Тренировка не найдена')}
+                </p>
+            </div>
+        );
+    }
+
+    const exercises = workout.exercises ?? [];
+
+    const progressData: number[] = Array.isArray(progress?.progressData)
+        ? progress!.progressData
+        : exercises.map(() => 0);
+
+    const getExercisePercent = (index: number): number => {
+        const exercise = exercises[index];
+        if (!exercise || exercise.quantity === 0) return 0;
+        const value = progressData[index] ?? 0;
+        return Math.min(100, Math.round((value / exercise.quantity) * 100));
+    };
+
+    // Данные для ProgressModal: { id, title, value }
+    const modalExercises = exercises.map((ex, index) => ({
+        id: ex._id,
+        title: ex.name,
+        value: progressData[index] ?? 0,
+    }));
+
+    const handleSaveProgress = async (updated: { id: string; title: string; value: number }[]) => {
+        if (!courseId || !workoutId) return;
+
+        // Собираем массив в порядке упражнений (по _id)
+        const newProgressData = exercises.map((ex) => {
+            const found = updated.find((u) => u.id === ex._id);
+            return found ? found.value : 0;
         });
 
-        // Закрываем модалку ввода и показываем успех
-        setIsProgressModalOpen(false);
-        setIsSuccessOpen(true);
+        try {
+            await saveWorkoutProgress(courseId, workoutId, newProgressData);
+            await loadProgress(); // перезагрузить прогресс
+            setIsProgressOpen(false);
+            setIsSuccessOpen(true);
+        } catch (err: any) {
+            // TODO: показать ошибку
+            console.error('SAVE ERROR:', err);
+        }
     };
-    // Для демо: считаем, что 100 повторений = 100% прогресса.
-    // Ограничиваем сверху 100%.
-    const getProgressPercent = (value: number) => Math.min(100, value);
-
-    // Проверяем, есть ли хоть какой-то прогресс, чтобы менять текст кнопки
-    const hasProgress = exercises.some(ex => ex.value > 0);
 
     return (
         <div className={styles.page}>
             <Header showTagline={false} />
 
-            <h1 className={styles.title}>{visual.title}</h1>
+            <h1 className={styles.title}>{course.nameRU}</h1>
 
-            {/* Блок с видео (пока заглушка) */}
             <div className={styles.videoWrapper}>
-                <div className={styles.videoPlaceholder}>
-                    <span>Видео-плеер (YouTube)</span>
-                </div>
+                <div className={styles.videoPlaceholder}>Здесь должно быть видео</div>
             </div>
 
-            {/* Блок с упражнениями */}
             <div className={styles.exercisesContainer}>
-                <h2 className={styles.exercisesTitle}>Упражнения тренировки 2</h2>
+                <h2 className={styles.exercisesTitle}>{workout.name}</h2>
 
                 <div className={styles.exercisesGrid}>
-                    {exercises.map((ex) => (
-                        <div key={ex.id} className={styles.exerciseItem}>
-                            <span className={styles.exerciseName}>
-                                {ex.title} {ex.value}%
-                            </span>
-                            <div className={styles.progressBarWrapper}>
-                                <div
-                                    className={styles.progressBarFill}
-                                    style={{ width: `${getProgressPercent(ex.value)}%` }}
-                                />
+                    {exercises.map((ex, index) => {
+                        const percent = getExercisePercent(index);
+                        return (
+                            <div key={ex._id} className={styles.exerciseItem}>
+                                <span className={styles.exerciseName}>{ex.name}</span>
+                                <div className={styles.progressBarWrapper}>
+                                    <div
+                                        className={styles.progressBarFill}
+                                        style={{ width: `${percent}%` }}
+                                    />
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 <button
                     type="button"
                     className={styles.fillProgressButton}
-                    onClick={handleOpenProgress}
+                    onClick={() => setIsProgressOpen(true)}
                 >
-                    {hasProgress ? 'Обновить свой прогресс' : 'Заполнить свой прогресс'}
+                    Заполнить свой прогресс
                 </button>
             </div>
 
-            {/* Модалка заполнения прогресса */}
             <ProgressModal
-                isOpen={isProgressModalOpen}
-                onClose={handleCloseProgress}
-                exercises={exercises}
+                isOpen={isProgressOpen}
+                onClose={() => setIsProgressOpen(false)}
+                exercises={modalExercises}
                 onSave={handleSaveProgress}
             />
-            {/* Модалка успеха */}
+
             <SuccessModal
                 isOpen={isSuccessOpen}
-                onClose={handleCloseSuccess}
+                onClose={() => setIsSuccessOpen(false)}
             />
         </div>
     );

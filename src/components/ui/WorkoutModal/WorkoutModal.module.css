@@ -39,6 +39,9 @@
     display: flex;
     flex-direction: column;
     gap: 34px;
+    /*  padding: 34px 30px; */
+    /* сверху/снизу 34, слева/справа 30 */
+    box-sizing: border-box;
 }
 
 .listArea {
@@ -173,4 +176,69 @@
 
 .startButton:hover {
     opacity: 0.8;
+}
+
+.status {
+    margin-top: 60px;
+    font-family: var(--font-main);
+    font-size: 18px;
+    color: var(--color-text-secondary);
+}
+
+.videoPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0;
+    font-family: var(--font-main);
+    font-size: 24px;
+    color: #999999;
+    text-align: center;
+}
+
+/* ===== Мобилка (≤ 768px) ===== */
+@media (max-width: 768px) {
+    .modal {
+        max-width: 343px;
+        min-height: auto;
+        padding: 30px 20px;
+        gap: 32px;
+    }
+
+    .title {
+        font-size: 32px;
+        /* как на десктопе */
+        white-space: normal;
+        /* чтобы не обрезался на узком экране */
+    }
+
+    .listArea {
+        height: 300px;
+        /* чуть меньше, чтобы всё влезло */
+    }
+
+    .workoutTitle {
+        font-size: 18px;
+        /* было 24 */
+    }
+
+    .workoutSubtitle {
+        font-size: 14px;
+        /* было 16 */
+    }
+
+    .startButton {
+        font-size: 18px;
+        /* как на десктопе */
+    }
+
+    .listArea {
+        height: 300px;
+
+        /* если на мобилке те же отступы */
+    }
+
+
 }

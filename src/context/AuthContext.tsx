@@ -70,10 +70,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token) return;
-    loadProfile(user?.email ?? '').catch(() => {
-      // если токен протух — разлогиним
-      localStorage.removeItem(TOKEN_KEY);
-      setUser(null);
+    loadProfile(user?.email ?? '').catch((err: any) => {
+      // 401 — токен протух; 400/500 — оставляем пользователя, но покажем ошибку позже
+      if (err?.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+        setUser(null);
+      }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

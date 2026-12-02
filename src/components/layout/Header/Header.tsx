@@ -8,6 +8,7 @@ import { useAuth } from '../../../context/AuthContext';
 import logoImg from '../../../assets/images/icons/logo.png';
 import profileIcon from '../../../assets/images/icons/Profile.png';
 import profileArrow from '../../../assets/images/icons/Profile_arrow.png';
+import { Link } from 'react-router-dom';
 
 interface HeaderProps {
   /** Показывать подпись «Онлайн-тренировки для занятий дома». По умолчанию — да. */
@@ -28,7 +29,9 @@ export function Header({ showTagline = true }: HeaderProps) {
     <header className={styles.header}>
       <div className={styles.logoContainer}>
         <div className={styles.logoWrapper}>
-          <img src={logoImg} alt="SkyFitnessPro" className={styles.logoImg} />
+          <Link to="/" className={styles.logoLink}>
+            <img src={logoImg} alt="SkyFitnessPro" className={styles.logoImg} />
+          </Link>
         </div>
         {showTagline && (
           <div className={styles.taglineWrapper}>
