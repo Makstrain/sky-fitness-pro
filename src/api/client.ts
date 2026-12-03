@@ -2,7 +2,9 @@
 
 import type { ApiError } from "./types";
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? "";
+import { API_URL } from './env';
+
+const BASE_URL = API_URL;
 const TIMEOUT_MS = 15000;
 
 interface RequestOptions extends RequestInit {

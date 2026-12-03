@@ -169,12 +169,9 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                             type="submit"
                             className={styles.primaryButton}
                             disabled={isLoading}
+                            aria-label={mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                         >
-                            {isLoading
-                                ? 'Загрузка...'
-                                : mode === 'login'
-                                    ? 'Войти'
-                                    : 'Зарегистрироваться'}
+                            {isLoading ? 'Загрузка...' : (mode === 'login' ? 'Войти' : 'Зарегистрироваться')}
                         </button>
 
                         <button
@@ -182,6 +179,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                             className={styles.secondaryButton}
                             onClick={toggleMode}
                             disabled={isLoading}
+                            aria-label={mode === 'login' ? 'Переключиться на регистрацию' : 'Переключиться на вход'}
                         >
                             {mode === 'login' ? 'Зарегистрироваться' : 'Войти'}
                         </button>

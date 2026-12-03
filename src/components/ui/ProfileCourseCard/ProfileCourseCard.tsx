@@ -14,6 +14,7 @@ interface ProfileCourseCardProps {
     imageClass?: string; // имя ключа модификатора, например 'imageYoga'
     onRemove?: () => void;
     onActionClick?: () => void; // <-- ДОБАВЛЕНО
+    isRemoving?: boolean;
 }
 
 export function ProfileCourseCard({
@@ -26,6 +27,7 @@ export function ProfileCourseCard({
     imageClass,
     onRemove,
     onActionClick,
+    isRemoving = false,
 }: ProfileCourseCardProps) {
     const imgClassName = [
         styles.image,
@@ -55,6 +57,7 @@ export function ProfileCourseCard({
                     aria-label="Удалить курс"
                     title="Удалить курс"
                     onClick={onRemove}
+                    disabled={isRemoving}
                 >
                     <img src={circleMinusIcon} alt="" className={styles.removeIcon} />
                 </button>
