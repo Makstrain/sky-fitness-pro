@@ -5,12 +5,21 @@ import { ProgressModal } from '../../components/ui/ProgressModal/ProgressModal';
 import { SuccessModal } from '../../components/ui/SuccessModal/SuccessModal';
 import { api } from '../../api/client';
 import { getWorkout } from '../../api/workouts';
+import { VideoPlayer } from '../../components/ui/VideoPlayer/VideoPlayer';
 import {
     getWorkoutProgress,
     saveWorkoutProgress,
 } from '../../api/progress';
 import type { Course, Workout as WorkoutApi, WorkoutProgress } from '../../api/types';
 import styles from './Workout.module.css';
+
+function getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
+        const message = (err as { message?: unknown }).message;
+        if (typeof message === 'string') return message;
+    }
+    return fallback;
+}
 
 export function Workout() {
     const { courseId, workoutId } = useParams<{
@@ -27,6 +36,8 @@ export function Workout() {
 
     const [isProgressOpen, setIsProgressOpen] = useState(false);
     const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+
+    const [saveError, setSaveError] = useState<string | null>(null);
 
     const loadProgress = useCallback(async () => {
         if (!courseId || !workoutId) return;
@@ -55,9 +66,9 @@ export function Workout() {
                 setWorkout(workoutData);
                 setProgress(progressData);
             })
-            .catch((err) => {
+            .catch((err: unknown) => {
                 if (cancelled) return;
-                setError(err.message || 'Не удалось загрузить тренировку');
+                setError(getErrorMessage(err, 'Не удалось загрузить тренировку'));
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);
@@ -91,7 +102,7 @@ export function Workout() {
     const exercises = workout.exercises ?? [];
 
     const progressData: number[] = Array.isArray(progress?.progressData)
-        ? progress!.progressData
+        ? progress.progressData
         : exercises.map(() => 0);
 
     const getExercisePercent = (index: number): number => {
@@ -101,7 +112,6 @@ export function Workout() {
         return Math.min(100, Math.round((value / exercise.quantity) * 100));
     };
 
-    // Данные для ProgressModal: { id, title, value }
     const modalExercises = exercises.map((ex, index) => ({
         id: ex._id,
         title: ex.name,
@@ -111,20 +121,19 @@ export function Workout() {
     const handleSaveProgress = async (updated: { id: string; title: string; value: number }[]) => {
         if (!courseId || !workoutId) return;
 
-        // Собираем массив в порядке упражнений (по _id)
         const newProgressData = exercises.map((ex) => {
             const found = updated.find((u) => u.id === ex._id);
             return found ? found.value : 0;
         });
 
+        setSaveError(null);
         try {
             await saveWorkoutProgress(courseId, workoutId, newProgressData);
-            await loadProgress(); // перезагрузить прогресс
+            await loadProgress();
             setIsProgressOpen(false);
             setIsSuccessOpen(true);
-        } catch (err: any) {
-            // TODO: показать ошибку
-            console.error('SAVE ERROR:', err);
+        } catch (err: unknown) {
+            setSaveError(getErrorMessage(err, 'Не удалось сохранить прогресс'));
         }
     };
 
@@ -135,7 +144,7 @@ export function Workout() {
             <h1 className={styles.title}>{course.nameRU}</h1>
 
             <div className={styles.videoWrapper}>
-                <div className={styles.videoPlaceholder}>Здесь должно быть видео</div>
+                <VideoPlayer src={workout.video} title={workout.name} />
             </div>
 
             <div className={styles.exercisesContainer}>
@@ -146,7 +155,9 @@ export function Workout() {
                         const percent = getExercisePercent(index);
                         return (
                             <div key={ex._id} className={styles.exerciseItem}>
-                                <span className={styles.exerciseName}>{ex.name}</span>
+                                <span className={styles.exerciseName}>
+                                    {ex.name} {percent}%
+                                </span>
                                 <div className={styles.progressBarWrapper}>
                                     <div
                                         className={styles.progressBarFill}
@@ -165,6 +176,8 @@ export function Workout() {
                 >
                     Заполнить свой прогресс
                 </button>
+
+                {saveError && <p className={styles.error}>{saveError}</p>}
             </div>
 
             <ProgressModal

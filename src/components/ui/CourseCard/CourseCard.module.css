@@ -1,7 +1,7 @@
 /* src/components/ui/CourseCard/CourseCard.module.css */
 
 .card {
-  width: 360px; /* Фиксированная ширина */
+  width: 360px;
   border-radius: 30px;
   background-color: var(--color-white);
   box-shadow: var(--shadow-card);
@@ -26,7 +26,7 @@
   height: 557px;
   left: -242px;
   top: -119px;
-  max-width: none; /* Важно! Сбрасываем глобальный max-width */
+  max-width: none;
 }
 
 .addButton {
@@ -35,7 +35,7 @@
   right: 20px;
   width: 32px;
   height: 32px;
-  background: transparent; /* Убираем белый фон, он уже в картинке */
+  background: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
@@ -70,33 +70,33 @@
 .chips {
   display: flex;
   flex-direction: column;
-  gap: 6px; /* Отступ между строками чипсов */
+  gap: 6px;
 }
 
 .chipRow {
   display: flex;
-  gap: 6px; /* Отступ между чипсами в одной строке (по макету gap: 6px) */
+  gap: 6px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center; /* Центрируем контент */
-  gap: 6px; /* Отступ между иконкой и текстом */
-  height: 38px; /* Фиксированная высота из макета */
-  padding: 10px; /* Внутренний отступ из макета */
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 10px;
   background-color: #f7f7f7;
   border-radius: 50px;
   font-size: 16px;
   line-height: 1;
   color: var(--color-text);
   box-sizing: border-box;
-  white-space: nowrap; /* Текст не будет переноситься на новую строку */
+  white-space: nowrap;
 }
 
 .chipIcon {
   width: 15px;
   height: 15px;
   object-fit: contain;
-  flex-shrink: 0; /* Иконка не сжимается */
+  flex-shrink: 0;
 }

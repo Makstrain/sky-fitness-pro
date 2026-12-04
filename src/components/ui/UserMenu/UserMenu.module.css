@@ -14,14 +14,6 @@
     z-index: 10;
 }
 
-.userInfo {
-    width: 206px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
 .login {
     font-family: var(--font-main);
     font-weight: 400;
@@ -43,10 +35,21 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+}
+
+.userInfo {
+    width: 100%;
+    max-width: 206px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .menuButton {
-    width: 206px;
+    width: 100%;
+    max-width: 206px;
     height: 52px;
     border-radius: 46px;
     padding: 16px 26px;
@@ -60,6 +63,8 @@
     line-height: 1.1;
     cursor: pointer;
     transition: opacity 0.2s;
+    box-sizing: border-box;
+    white-space: nowrap;
 }
 
 .menuButton:hover {
@@ -95,19 +100,36 @@
 /* Мобилка */
 @media (max-width: 768px) {
     .menu {
-        width: 240px;
+        width: 220px;
         min-height: auto;
         padding: 20px;
         gap: 20px;
         right: -16px;
-        /* компенсация padding страницы */
+        align-items: stretch;
     }
 
-    .userInfo {
+    .userInfo,
+    .actions,
+    .menuButton {
         width: 100%;
+        max-width: 100%;
     }
 
     .menuButton {
-        width: 100%;
+        height: 30px;
+        font-size: 14px;
     }
+
+    .login {
+        font-size: 14px;
+    }
+
+    .email {
+        font-size: 14px;
+    }
+
+    .logoutButton {
+        font-size: 14px;
+    }
+
 }

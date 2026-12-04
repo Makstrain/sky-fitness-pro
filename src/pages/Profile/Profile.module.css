@@ -8,7 +8,6 @@
     flex-direction: column;
 }
 
-/* ===== Блок профиля ===== */
 .profileSection {
     width: 1160px;
     margin-top: 60px;
@@ -25,7 +24,6 @@
     color: var(--color-text);
 }
 
-/* ===== Карточка ===== */
 .card {
     width: 1160px;
     min-height: 257px;
@@ -47,9 +45,7 @@
 
 .info {
     flex: 1;
-    /* было: width: 300px */
     min-width: 0;
-    /* важно для flex: чтобы текст мог сжиматься/переноситься */
     display: flex;
     flex-direction: column;
     gap: 44px;
@@ -62,10 +58,8 @@
     line-height: 1.1;
     color: var(--color-text);
     white-space: nowrap;
-    /* email в одну строку */
     overflow: hidden;
     text-overflow: ellipsis;
-    /* если совсем длинный — «…», но с flex:1 места хватит */
 }
 
 .logoutButton {
@@ -91,7 +85,6 @@
     opacity: 0.8;
 }
 
-/* ===== Мои курсы ===== */
 .coursesSection {
     width: 1160px;
     margin-top: 60px;
@@ -130,7 +123,6 @@
         padding: 0 40px;
     }
 
-    /* --- Профиль --- */
     .profileSection {
         width: 100%;
         margin-top: 40px;
@@ -192,7 +184,6 @@
         padding: 0 16px;
     }
 
-    /* --- Профиль --- */
     .profileSection {
         width: 100%;
         margin-top: 30px;
@@ -200,7 +191,7 @@
     }
 
     .title {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     .card {
@@ -231,10 +222,8 @@
     .logoutButton {
         width: 100%;
         max-width: none;
-        /* было 192px — теперь на всю ширину */
     }
 
-    /* --- Мои курсы --- */
     .coursesSection {
         width: 100%;
         margin-top: 40px;

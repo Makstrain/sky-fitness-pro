@@ -24,7 +24,6 @@ export function WorkoutModal({ isOpen, onClose, workouts, onStart }: WorkoutModa
             const firstUncompleted = workouts.find((w) => !w.isCompleted);
             setSelectedId(firstUncompleted ? firstUncompleted.id : workouts[0].id);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen]);
 
     useEffect(() => {

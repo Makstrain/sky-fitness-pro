@@ -75,12 +75,11 @@
     cursor: not-allowed;
 }
 
-/* Поле с ошибкой */
+
 .inputError {
     border: 1px solid #db0030 !important;
 }
 
-/* Текст ошибки */
 .error {
     font-family: var(--font-main);
     font-weight: 400;

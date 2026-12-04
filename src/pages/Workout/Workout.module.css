@@ -17,7 +17,6 @@
     margin-top: 60px;
 }
 
-/* Видео-плеер */
 .videoWrapper {
     width: 1160px;
     height: 639px;
@@ -36,7 +35,6 @@
     color: #999;
 }
 
-/* Контейнер с упражнениями */
 .exercisesContainer {
     width: 1160px;
     min-height: 375px;
@@ -60,14 +58,11 @@
     color: var(--color-text);
 }
 
-/* Сетка упражнений: 3 колонки */
 .exercisesGrid {
     display: grid;
     grid-template-columns: repeat(3, 320px);
     column-gap: 60px;
-    /* между колонками */
     row-gap: 20px;
-    /* между строками */
     margin-top: 10px;
 }
 
@@ -105,7 +100,6 @@
     transition: width 0.3s ease;
 }
 
-/* Кнопка "Заполнить свой прогресс" */
 .fillProgressButton {
     width: 320px;
     height: 52px;
@@ -130,7 +124,6 @@
     opacity: 0.8;
 }
 
-/* Заглушка модалки */
 .modalOverlay {
     position: fixed;
     inset: 0;
@@ -162,7 +155,17 @@
     display: block;
 }
 
-/* ===== Планшет ===== */
+.error {
+    margin-top: 12px;
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.1;
+    color: #db0030;
+    text-align: center;
+}
+
+
+/* ===== Планшет (769–1024) ===== */
 @media (min-width: 769px) and (max-width: 1024px) {
     .page {
         padding: 0 40px;
@@ -176,31 +179,45 @@
 
     .exercisesContainer {
         width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
     }
 
     .exercisesGrid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        row-gap: 24px;
     }
 
     .exerciseItem {
         width: 100%;
+        min-width: 0;
     }
 
     .progressBarWrapper {
         width: 100%;
     }
+
+    .exerciseName {
+        font-size: 18px;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .fillProgressButton {
+        width: 100%;
+    }
 }
 
-/* ===== Мобилка ===== */
+/* ===== Мобилка (≤ 768px) ===== */
 @media (max-width: 768px) {
     .page {
         padding: 0 16px;
     }
 
     .title {
-        font-size: 24px;
-        margin-top: 40px;
+        font-size: 32px;
+        margin-top: 30px;
     }
 
     .videoWrapper {
@@ -214,26 +231,38 @@
         width: 100%;
         padding: 20px;
         margin-top: 20px;
+        box-sizing: border-box;
+        overflow: hidden;
     }
 
-
+    .exercisesTitle {
+        font-size: 24px;
+    }
 
     .exercisesGrid {
         grid-template-columns: 1fr;
         gap: 20px;
+        row-gap: 20px;
     }
 
     .exerciseItem {
         width: 100%;
+        min-width: 0;
     }
 
     .progressBarWrapper {
         width: 100%;
     }
 
+    .exerciseName {
+        font-size: 18px;
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
     .fillProgressButton {
         width: 100%;
         margin-top: 20px;
     }
-
 }

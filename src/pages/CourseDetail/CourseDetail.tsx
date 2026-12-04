@@ -1,5 +1,3 @@
-// src/pages/CourseDetail/CourseDetail.tsx
-
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Header } from '../../components/layout/Header/Header';
@@ -14,6 +12,14 @@ import type { Course } from '../../api/types';
 import { getCourseVisual } from '../../utils/courseData';
 import { useAuth } from '../../context/AuthContext';
 import styles from './CourseDetail.module.css';
+
+function getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
+        const message = (err as { message?: unknown }).message;
+        if (typeof message === 'string') return message;
+    }
+    return fallback;
+}
 
 export function CourseDetail() {
     const { id } = useParams<{ id: string }>();
@@ -39,8 +45,10 @@ export function CourseDetail() {
             .then((data) => {
                 if (!cancelled) setCourse(data);
             })
-            .catch((err) => {
-                if (!cancelled) setError(err.message || 'Не удалось загрузить курс');
+            .catch((err: unknown) => {
+                if (!cancelled) {
+                    setError(getErrorMessage(err, 'Не удалось загрузить курс'));
+                }
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);
@@ -62,9 +70,9 @@ export function CourseDetail() {
         setAddError(null);
         try {
             await addCourseToUser(id);
-            await refreshUser(); // обновить selectedCourses
-        } catch (err: any) {
-            setAddError(err.message || 'Не удалось добавить курс');
+            await refreshUser();
+        } catch (err: unknown) {
+            setAddError(getErrorMessage(err, 'Не удалось добавить курс'));
         } finally {
             setIsAdding(false);
         }

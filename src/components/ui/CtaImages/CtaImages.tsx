@@ -8,7 +8,6 @@ export function CtaImages() {
     return (
         <>
             <div className={styles.vectorWrapper}>
-                {/* Подставляем мобильную картинку для экранов <= 768px */}
                 <picture>
                     <source media="(max-width: 768px)" srcSet={vectorMobileImg} />
                     <img src={vectorImg} alt="" className={styles.vector} />

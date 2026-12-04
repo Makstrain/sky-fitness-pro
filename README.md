@@ -4,7 +4,7 @@
 
 Дипломный проект курса веб-разработки Sky.pro.
 
-## 🚀 Стек
+##  Стек
 
 - **React 19** + **TypeScript**
 - **Vite** (сборка)
@@ -13,7 +13,7 @@
 - **ESLint + Prettier** (flat config)
 - **Jest + React Testing Library** (тесты)
 
-## 📦 Установка и запуск
+##  Установка и запуск
 
 ```bash
 # Установка зависимостей
@@ -43,7 +43,7 @@ env
 VITE_API_URL=https://wedev-api.sky.pro/api/fitness
 После изменения .env перезапусти dev-сервер.
 
-🗂️ Структура проекта
+## Структура проекта
 text
 src/
 ├── api/                    # Работа с API
@@ -88,13 +88,13 @@ src/
 │   └── courseData.ts       # визуалы курсов по nameEN
 ├── App.tsx                 # роутинг
 └── main.tsx                # точка входа + AuthProvider
-🧭 Маршруты
+## Маршруты
 Путь	Страница	Описание
 /	Courses	Главная: hero + каталог курсов
 /course/:id	CourseDetail	Детали курса, кнопка «Добавить курс»
 /profile	Profile	Профиль, «Мои курсы», прогресс
 /course/:courseId/workout/:workoutId	Workout	Тренировка, упражнения, прогресс
-🔌 API
+## API
 Базовый URL: https://wedev-api.sky.pro/api/fitness
 Авторизация: Authorization: Bearer <token> (JWT, 7 дней)
 
@@ -126,7 +126,7 @@ DELETE /users/me/courses/:courseId — удалить курс
 ⚠️ Бэкенд ожидает Content-Type: text/plain (body — JSON-строка). В client.ts не ставим application/json.
 ⚠️ POST/DELETE /users/me/courses иногда возвращает 500 — известный баг бэкенда (сообщено в поддержку).
 
-✅ Реализовано
+##  Реализовано
 ☑ Главная: hero + каталог курсов из API (сортировка по order)
 ☑ Страница курса: заголовок, цвет/картинка по nameEN, fitting, directions
 ☑ Кнопка «Добавить курс»: зависит от авторизации (Войдите / Добавить / Добавлен)
@@ -142,14 +142,8 @@ DELETE /users/me/courses/:courseId — удалить курс
 ☑ Обработка 401 (авто-логаут), таймаут запросов
 ☑ Адаптив: десктоп / планшет / мобилка
 ☑ Тесты (Jest + RTL): AuthModal, WorkoutModal, AuthContext, ProfileCourseCard, courseData
-⏳ В планах
-□ YouTube iframe (сейчас — заглушка «Здесь должно быть видео»)
-□ Обновление прогресса в профиле без F5 при возврате с тренировки (useLocation)
-□ resetWorkoutProgress в UI (сброс прогресса тренировки)
-□ Деплой на Cloudflare Pages (fallback /* → /index.html)
-□ Улучшение доступности (a11y)
-□ Покрытие тестами Profile, client
-🧪 Тесты
+
+## Тесты
 bash
 npm test
 Покрыто:
@@ -168,15 +162,15 @@ client.ts - 12 тестов (методы API, ошибки сервера)
 
 Profile.ts - 26 тестов (Авторизация, Карточка, Мои курсы, Удаление, модалка)
 
-🎨 Стили
+## Стили
 CSS-переменные в global.css (--color-accent, --font-main, --font-accent и т.д.)
 
 Шрифты: Roboto (основной), StratosSkyeng (акцентный, заголовки модалок)
 
 Адаптив: ≤768px (мобилка), 769–1024px (планшет), десктоп — базовые стили
 
-📸 Скриншоты
+## Скриншоты
 Добавить скриншоты главной, курса, профиля, модалок.
 
-👤 Автор
+Автор
 Максим Иваниченко — дипломный проект Sky.pro, 2026.

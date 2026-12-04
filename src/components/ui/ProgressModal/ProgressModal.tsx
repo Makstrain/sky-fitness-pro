@@ -17,7 +17,6 @@ interface ProgressModalProps {
 export function ProgressModal({ isOpen, onClose, exercises, onSave }: ProgressModalProps) {
     const [values, setValues] = useState<Record<string, string>>({});
 
-    // При открытии заполняем инпуты текущими значениями (или пустой строкой для placeholder)
     useEffect(() => {
         if (isOpen) {
             const initial = exercises.reduce((acc, ex) => {

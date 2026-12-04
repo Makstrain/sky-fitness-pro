@@ -3,6 +3,14 @@ import styles from './AuthModal.module.css';
 import logoImg from '../../../assets/images/icons/logo.png';
 import { useAuth } from '../../../context/AuthContext';
 
+function getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
+        const message = (err as { message?: unknown }).message;
+        if (typeof message === 'string') return message;
+    }
+    return fallback;
+}
+
 interface AuthModalProps {
     isOpen: boolean;
     onClose: () => void;
@@ -101,10 +109,9 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 await register({ email: formData.email, password: formData.password });
             }
             onClose();
-        } catch (err: any) {
-            const message = err.message || 'Ошибка авторизации';
+        } catch (err: unknown) {
+            const message = getErrorMessage(err, 'Ошибка авторизации');
             setError(message);
-            // Определяем, к какому полю относится ошибка
             if (message.toLowerCase().includes('почта') || message.toLowerCase().includes('email')) {
                 setErrorField('email');
             } else if (message.toLowerCase().includes('пароль')) {

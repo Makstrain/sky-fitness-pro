@@ -2,7 +2,7 @@ import styles from './CourseCard.module.css';
 import calendarIcon from '../../../assets/images/icons/Calendar.png';
 import timeIcon from '../../../assets/images/icons/Time.png';
 import signalIcon from '../../../assets/images/icons/mingcute_signal-fill.png';
-import circleIcon from '../../../assets/images/icons/circle.png'; 
+import circleIcon from '../../../assets/images/icons/circle.png';
 
 interface CourseCardProps {
   title: string;
@@ -10,18 +10,18 @@ interface CourseCardProps {
   days: string;
   duration: string;
   difficulty: string;
-  imageClass?: string; // Необязательный класс для позиционирования картинки
+  imageClass?: string;
 }
 
-export function CourseCard({ 
-  title, 
-  image, 
-  days, 
-  duration, 
-  difficulty, 
-  imageClass 
+export function CourseCard({
+  title,
+  image,
+  days,
+  duration,
+  difficulty,
+  imageClass
 }: CourseCardProps) {
-  // Склеиваем базовый класс картинки с переданным модификатором (если он есть)
+
   const imgClassName = [styles.image, imageClass].filter(Boolean).join(' ');
 
   return (
@@ -29,7 +29,7 @@ export function CourseCard({
       <div className={styles.imageWrapper}>
         <img src={image} alt={title} className={imgClassName} />
         <button className={styles.addButton} aria-label="Добавить курс">
-             <img src={circleIcon} alt="" className={styles.addIcon} />
+          <img src={circleIcon} alt="" className={styles.addIcon} />
         </button>
       </div>
       <div className={styles.content}>

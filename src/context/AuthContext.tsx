@@ -35,6 +35,15 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
+function isUnauthorized(err: unknown): boolean {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'status' in err &&
+    (err as { status?: unknown }).status === 401
+  );
+}
+
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(() => {
     const stored = localStorage.getItem(USER_KEY);
@@ -55,7 +64,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [user]);
 
-  // Загрузка профиля с сервера (email + selectedCourses)
   const loadProfile = useCallback(async (email: string) => {
     const me = await getMe();
     setUser({
@@ -66,19 +74,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
     });
   }, []);
 
-  // При старте: если есть токен — подтянуть профиль
   useEffect(() => {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token) return;
-    loadProfile(user?.email ?? '').catch((err: any) => {
-      // 401 — токен протух; 400/500 — оставляем пользователя, но покажем ошибку позже
-      if (err?.status === 401) {
+    loadProfile(user?.email ?? '').catch((err: unknown) => {
+      if (isUnauthorized(err)) {
         localStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(USER_KEY);
         setUser(null);
       }
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = useCallback(

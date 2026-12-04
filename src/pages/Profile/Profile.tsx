@@ -13,6 +13,14 @@ import { getCourseVisual } from '../../utils/courseData';
 import noPhoto from '../../assets/images/icons/Profile_nofoto.png';
 import styles from './Profile.module.css';
 
+function getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
+        const message = (err as { message?: unknown }).message;
+        if (typeof message === 'string') return message;
+    }
+    return fallback;
+}
+
 export function Profile() {
     const { user, isAuthenticated, logout, refreshUser } = useAuth();
     const navigate = useNavigate();
@@ -25,7 +33,6 @@ export function Profile() {
         Record<string, CourseProgress | null>
     >({});
 
-    // Кэш: courseId -> { workoutId -> сумма quantity по упражнениям }
     const [workoutTotals, setWorkoutTotals] = useState<
         Record<string, Record<string, number>>
     >({});
@@ -36,11 +43,9 @@ export function Profile() {
     const [isWorkoutsLoading, setIsWorkoutsLoading] = useState(false);
     const [workoutsError, setWorkoutsError] = useState<string | null>(null);
 
-    // Удаление курса
     const [removingId, setRemovingId] = useState<string | null>(null);
     const [removeError, setRemoveError] = useState<string | null>(null);
 
-    // 1. Загружаем все курсы
     useEffect(() => {
         if (!isAuthenticated) return;
         let cancelled = false;
@@ -50,8 +55,10 @@ export function Profile() {
             .then((data) => {
                 if (!cancelled) setCourses(data);
             })
-            .catch((err) => {
-                if (!cancelled) setCoursesError(err.message || 'Не удалось загрузить курсы');
+            .catch((err: unknown) => {
+                if (!cancelled) {
+                    setCoursesError(getErrorMessage(err, 'Не удалось загрузить курсы'));
+                }
             })
             .finally(() => {
                 if (!cancelled) setIsCoursesLoading(false);
@@ -61,13 +68,11 @@ export function Profile() {
         };
     }, [isAuthenticated]);
 
-    // 2. Мои курсы (из selectedCourses)
     const myCourses = useMemo(() => {
         const selected = user?.selectedCourses ?? [];
         return courses.filter((c) => selected.includes(c._id));
     }, [courses, user]);
 
-    // 3. Загружаем прогресс по каждому курсу
     useEffect(() => {
         if (myCourses.length === 0) return;
         let cancelled = false;
@@ -88,7 +93,6 @@ export function Profile() {
         };
     }, [myCourses]);
 
-    // 4. Догружаем тренировки, чтобы знать сумму quantity по каждой
     useEffect(() => {
         const entries = Object.entries(courseProgressMap);
         if (entries.length === 0) return;
@@ -125,7 +129,6 @@ export function Profile() {
         };
     }, [courseProgressMap]);
 
-    // 5. Общий процент курса (по упражнениям)
     const getCoursePercent = (courseId: string): number => {
         const cp = courseProgressMap[courseId];
         if (!cp) return 0;
@@ -146,7 +149,6 @@ export function Profile() {
         });
 
         if (totalAll === 0) {
-            // fallback: доля полностью выполненных тренировок
             const doneCount = list.filter((w) => w.workoutCompleted).length;
             return Math.round((doneCount / list.length) * 100);
         }
@@ -154,7 +156,6 @@ export function Profile() {
         return Math.min(100, Math.round((totalDone / totalAll) * 100));
     };
 
-    // 6. Тренировки для модалки (с отметкой выполненных)
     const workoutOptions: WorkoutOption[] = useMemo(() => {
         const cp = courseProgressMap[activeCourseId];
         const completedMap = new Map<string, boolean>();
@@ -191,8 +192,8 @@ export function Profile() {
         try {
             const data = await getCourseWorkouts(courseId);
             setWorkouts(data);
-        } catch (err: any) {
-            setWorkoutsError(err.message || 'Не удалось загрузить тренировки');
+        } catch (err: unknown) {
+            setWorkoutsError(getErrorMessage(err, 'Не удалось загрузить тренировки'));
         } finally {
             setIsWorkoutsLoading(false);
         }
@@ -204,9 +205,9 @@ export function Profile() {
         setRemoveError(null);
         try {
             await removeCourseFromUser(courseId);
-            await refreshUser(); // обновить selectedCourses
-        } catch (err: any) {
-            setRemoveError(err.message || 'Не удалось удалить курс');
+            await refreshUser();
+        } catch (err: unknown) {
+            setRemoveError(getErrorMessage(err, 'Не удалось удалить курс'));
         } finally {
             setRemovingId(null);
         }

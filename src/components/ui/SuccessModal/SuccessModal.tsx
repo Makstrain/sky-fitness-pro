@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import styles from './SuccessModal.module.css';
-import doneIcon from '../../../assets/images/icons/done.png'; // У тебя уже есть эта иконка
+import doneIcon from '../../../assets/images/icons/done.png';
 
 interface SuccessModalProps {
     isOpen: boolean;
@@ -8,7 +8,6 @@ interface SuccessModalProps {
 }
 
 export function SuccessModal({ isOpen, onClose }: SuccessModalProps) {
-    // Автоматическое закрытие через 2.5 секунды
     useEffect(() => {
         if (!isOpen) return;
         const timer = setTimeout(() => {
@@ -23,8 +22,6 @@ export function SuccessModal({ isOpen, onClose }: SuccessModalProps) {
         <div className={styles.overlay} onClick={onClose}>
             <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                 <h2 className={styles.title}>Ваш прогресс<br />засчитан!</h2>
-                {/* Если done.png — это просто птичка, а зелёный круг нужен, 
-                    то либо используем картинку с кругом, либо рисуем круг через CSS */}
                 <div className={styles.iconWrapper}>
                     <img src={doneIcon} alt="Успешно" className={styles.icon} />
                 </div>

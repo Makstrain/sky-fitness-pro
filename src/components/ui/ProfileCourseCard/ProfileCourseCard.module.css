@@ -27,7 +27,6 @@
     max-width: none;
 }
 
-/* Кнопка удаления (как «плюс», но с минусом) */
 .removeButton {
     position: absolute;
     top: 20px;
@@ -53,7 +52,6 @@
     display: block;
 }
 
-/* CSS-минус поверх белого круга */
 .minus {
     position: absolute;
     top: 50%;
@@ -113,7 +111,6 @@
     flex-shrink: 0;
 }
 
-/* Блок прогресса */
 .progressBlock {
     margin-top: 20px;
     display: flex;
@@ -144,7 +141,6 @@
     transition: width 0.3s ease;
 }
 
-/* Кнопка действия */
 .actionButton {
     margin-top: 20px;
     width: 300px;
@@ -168,10 +164,6 @@
 .actionButton:hover {
     opacity: 0.8;
 }
-
-/* =========================================
-   Модификаторы смещения картинок (как в Courses)
-   ========================================= */
 
 .imageYoga {
     width: 834px;

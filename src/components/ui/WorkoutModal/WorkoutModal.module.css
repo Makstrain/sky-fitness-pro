@@ -39,8 +39,6 @@
     display: flex;
     flex-direction: column;
     gap: 34px;
-    /*  padding: 34px 30px; */
-    /* сверху/снизу 34, слева/справа 30 */
     box-sizing: border-box;
 }
 
@@ -57,10 +55,8 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    /* Убрали scrollbar-width и scrollbar-color, чтобы webkit-стили работали */
 }
 
-/* Стилизация для Chrome / Edge / Safari */
 .scrollContainer::-webkit-scrollbar {
     width: 6px;
 }
@@ -75,7 +71,6 @@
     border-radius: 10px;
 }
 
-/* Прячем стрелки вверх/вниз */
 .scrollContainer::-webkit-scrollbar-button {
     display: none;
     width: 0;
@@ -121,7 +116,6 @@
     box-sizing: border-box;
 }
 
-/* Выбранный, но не выполненный — только зелёная обводка, без заливки */
 .radioActive {
     border: 2px solid var(--color-accent);
 }
@@ -209,35 +203,27 @@
 
     .title {
         font-size: 32px;
-        /* как на десктопе */
         white-space: normal;
-        /* чтобы не обрезался на узком экране */
     }
 
     .listArea {
         height: 300px;
-        /* чуть меньше, чтобы всё влезло */
     }
 
     .workoutTitle {
         font-size: 18px;
-        /* было 24 */
     }
 
     .workoutSubtitle {
         font-size: 14px;
-        /* было 16 */
     }
 
     .startButton {
         font-size: 18px;
-        /* как на десктопе */
     }
 
     .listArea {
         height: 300px;
-
-        /* если на мобилке те же отступы */
     }
 
 

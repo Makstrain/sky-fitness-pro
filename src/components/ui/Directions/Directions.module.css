@@ -1,17 +1,14 @@
 .section {
     width: 1160px;
     margin-top: 60px;
-    /* Отступ от FitSection (по макету) */
     display: flex;
     flex-direction: column;
     gap: 40px;
-    /* Отступ от заголовка до контейнера (по макету) */
 }
 
 .title {
     font-family: var(--font-main);
     font-weight: 600;
-    /* SemiBold, как в FitSection */
     font-size: 40px;
     line-height: 110%;
     color: #000000;
@@ -21,20 +18,15 @@
 .container {
     width: 1160px;
     background-color: var(--color-accent);
-    /* #BCEC30 */
     border-radius: 28px;
     padding: 30px;
-    /* Внутренние отступы из макета */
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    /* 3 колонки */
     gap: 10px;
-    /* Отступ между колонками (по макету) */
     row-gap: 34px;
-    /* Отступ между строками (по макету) */
     list-style: none;
     margin: 0;
     padding: 0;
@@ -44,12 +36,10 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    /* Отступ между иконкой и текстом (подбери, если нужно) */
 }
 
 .icon {
     width: 20px;
-    /* Размер иконки (подбери) */
     height: 20px;
     flex-shrink: 0;
 }
@@ -58,7 +48,6 @@
     font-family: var(--font-main);
     font-weight: 400;
     font-size: 20px;
-    /* Размер текста (подбери) */
     line-height: 110%;
     color: #202020;
 }
@@ -87,10 +76,8 @@
         display: flex;
         flex-direction: column;
         gap: 24px;
-        /* Отступ между пунктами */
         height: 100%;
         padding: 0;
-        /* Убираем стандартные отступы ul */
         margin: 0;
         list-style: none;
     }
@@ -103,7 +90,6 @@
 
     .text {
         font-size: 18px;
-        /* Как на скрине */
         font-weight: 400;
         line-height: 110%;
         color: #202020;
@@ -111,7 +97,6 @@
 
     .icon {
         width: 26px;
-        /* Размер звёздочки */
         height: 26px;
         flex-shrink: 0;
     }
@@ -126,7 +111,6 @@
 
     .title {
         font-size: 32px;
-        /* <--- Уменьшаем заголовок */
     }
 
     .container {
@@ -142,6 +126,5 @@
 
     .text {
         font-size: 18px;
-        /* <--- Уменьшаем текст */
     }
 }
