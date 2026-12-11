@@ -37,8 +37,6 @@ export function Workout() {
     const [isProgressOpen, setIsProgressOpen] = useState(false);
     const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
-    const [saveError, setSaveError] = useState<string | null>(null);
-
     const loadProgress = useCallback(async () => {
         if (!courseId || !workoutId) return;
         try {
@@ -119,22 +117,18 @@ export function Workout() {
     }));
 
     const handleSaveProgress = async (updated: { id: string; title: string; value: number }[]) => {
-        if (!courseId || !workoutId) return;
+        if (!courseId || !workoutId) {
+            throw new Error('Нет courseId или workoutId');
+        }
 
         const newProgressData = exercises.map((ex) => {
             const found = updated.find((u) => u.id === ex._id);
             return found ? found.value : 0;
         });
 
-        setSaveError(null);
-        try {
-            await saveWorkoutProgress(courseId, workoutId, newProgressData);
-            await loadProgress();
-            setIsProgressOpen(false);
-            setIsSuccessOpen(true);
-        } catch (err: unknown) {
-            setSaveError(getErrorMessage(err, 'Не удалось сохранить прогресс'));
-        }
+        await saveWorkoutProgress(courseId, workoutId, newProgressData);
+        await loadProgress();
+        setIsSuccessOpen(true);
     };
 
     return (
@@ -176,8 +170,6 @@ export function Workout() {
                 >
                     Заполнить свой прогресс
                 </button>
-
-                {saveError && <p className={styles.error}>{saveError}</p>}
             </div>
 
             <ProgressModal

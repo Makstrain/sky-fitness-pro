@@ -8,5 +8,5 @@ export function ScrollToTop() {
         window.scrollTo(0, 0);
     }, [pathname]);
 
-    return null; // Компонент ничего не рендерит
+    return null;
 }

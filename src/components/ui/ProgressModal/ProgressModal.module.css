@@ -127,3 +127,12 @@
 .saveButton:hover {
     opacity: 0.8;
 }
+
+.error {
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.1;
+    color: #db0030;
+    text-align: center;
+    margin-top: -10px;
+}

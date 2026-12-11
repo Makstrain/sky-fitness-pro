@@ -91,7 +91,7 @@ describe('AuthModal', () => {
 
   describe('валидация', () => {
     it('показывает ошибку при пустом email', async () => {
-      const user = userEvent.setup();
+
       const { container } = render(<AuthModal isOpen={true} onClose={onClose} />);
 
       fireEvent.submit(container.querySelector('form')!);

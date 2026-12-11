@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import styles from './SuccessModal.module.css';
-import doneIcon from '../../../assets/images/icons/done.png';
+import doneIcon from '../../../assets/images/icons/Done.svg';
 
 interface SuccessModalProps {
     isOpen: boolean;

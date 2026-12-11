@@ -172,9 +172,9 @@
 }
 
 /* =========================================
-   АДАПТИВ ДЛЯ ПЛАНШЕТА (769px–1024px)
+   АДАПТИВ ДЛЯ ПЛАНШЕТА (769px–1280px)
    ========================================= */
-@media (min-width: 769px) and (max-width: 1024px) {
+@media (min-width: 769px) and (max-width: 1280px) {
   .page {
     padding: 0 40px;
   }
@@ -212,14 +212,14 @@
 
   .cardsGrid {
     margin-top: 50px;
-    grid-template-columns: repeat(2, 360px);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
     gap: 24px;
     row-gap: 32px;
     justify-content: center;
   }
 
   .cardWrapper {
-    width: 360px;
+    width: 100%;
   }
 
   .upButtonWrapper {

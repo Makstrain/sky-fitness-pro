@@ -94,9 +94,12 @@
 }
 
 /* ===== Планшет (769px - 1024px) ===== */
-@media (min-width: 769px) and (max-width: 1024px) {
+/* ===== Планшет (769px - 1280px) ===== */
+@media (min-width: 769px) and (max-width: 1280px) {
   .header {
     padding-top: 30px;
+    align-items: center;
+    /* выравнивание по центру */
   }
 
   .logoWrapper {

@@ -10,12 +10,14 @@ export interface ExerciseProgress {
 interface ProgressModalProps {
     isOpen: boolean;
     onClose: () => void;
-    exercises: ExerciseProgress[]; // сюда будем передавать только 3 упражнения
-    onSave: (updated: ExerciseProgress[]) => void;
+    exercises: ExerciseProgress[];
+    onSave: (updated: ExerciseProgress[]) => Promise<void>;
 }
 
 export function ProgressModal({ isOpen, onClose, exercises, onSave }: ProgressModalProps) {
     const [values, setValues] = useState<Record<string, string>>({});
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
 
     useEffect(() => {
         if (isOpen) {
@@ -24,14 +26,15 @@ export function ProgressModal({ isOpen, onClose, exercises, onSave }: ProgressMo
                 return acc;
             }, {} as Record<string, string>);
             setValues(initial);
+            setSaveError(null);
+            setIsSaving(false);
         }
     }, [isOpen, exercises]);
 
-    // Закрытие по Esc и блокировка скролла body
     useEffect(() => {
         if (!isOpen) return;
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
+            if (e.key === 'Escape' && !isSaving) onClose();
         };
         document.addEventListener('keydown', handleKeyDown);
         document.body.style.overflow = 'hidden';
@@ -39,27 +42,45 @@ export function ProgressModal({ isOpen, onClose, exercises, onSave }: ProgressMo
             document.removeEventListener('keydown', handleKeyDown);
             document.body.style.overflow = '';
         };
-    }, [isOpen, onClose]);
+    }, [isOpen, onClose, isSaving]);
 
     if (!isOpen) return null;
 
     const handleChange = (id: string, value: string) => {
-        // Разрешаем только цифры
         const sanitized = value.replace(/\D/g, '');
         setValues((prev) => ({ ...prev, [id]: sanitized }));
+        if (saveError) setSaveError(null);
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
+        if (isSaving) return;
         const updated = exercises.map((ex) => {
             const raw = values[ex.id] || '0';
             return { ...ex, value: parseInt(raw, 10) || 0 };
         });
-        onSave(updated);
-        onClose();
+
+        setIsSaving(true);
+        setSaveError(null);
+        try {
+            await onSave(updated);
+            onClose();
+        } catch (err: unknown) {
+            const message =
+                typeof err === 'object' && err !== null && 'message' in err
+                    ? String((err as { message?: unknown }).message ?? 'Не удалось сохранить прогресс')
+                    : 'Не удалось сохранить прогресс';
+            setSaveError(message);
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    const handleOverlayClick = () => {
+        if (!isSaving) onClose();
     };
 
     return (
-        <div className={styles.overlay} onClick={onClose}>
+        <div className={styles.overlay} onClick={handleOverlayClick}>
             <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                 <h2 className={styles.title}>Мой прогресс</h2>
 
@@ -75,13 +96,21 @@ export function ProgressModal({ isOpen, onClose, exercises, onSave }: ProgressMo
                                     value={values[ex.id] || ''}
                                     onChange={(e) => handleChange(ex.id, e.target.value)}
                                     placeholder="0"
+                                    disabled={isSaving}
                                 />
                             </div>
                         ))}
                     </div>
 
-                    <button type="button" className={styles.saveButton} onClick={handleSave}>
-                        Сохранить
+                    {saveError && <p className={styles.error}>{saveError}</p>}
+
+                    <button
+                        type="button"
+                        className={styles.saveButton}
+                        onClick={handleSave}
+                        disabled={isSaving}
+                    >
+                        {isSaving ? 'Сохранение…' : 'Сохранить'}
                     </button>
                 </div>
             </div>
